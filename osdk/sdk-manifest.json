@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-782-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7820",
+  "ontologySha256": "657ae50e419303b9b6d87d6e97e6c89aba254d529891e7929ec2dbedca12589c",
+  "ontologyMetadataSha256": "1ef44a2a7e83696767eec47c4510cf5aa192f8a26ddd0e5a4980f181a401b54f",
+  "sdkTreeSha256": "ca2b6e06a02d2f3c1e513b90bf0a9ba443d632ce3e7fdc4fe56ad79129152a41",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6b7088cea33e1432e2bd396ca99e12b45f410509fcd85e1257a4d466485c5ac7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8a6fd0e7bedb1251034e65cf40da250a7ae369641cff66dd9083d87cbc76232e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0ef1eba5c25aff0edba5c97eaf2f51c71a5720e9e8b3a41f91596cc64debe05c"
+    },
+    {
+      "path": "sdk/ontology/actions/approveTimesheetPayroll.ts",
+      "sha256": "f1e37f7ae4dacdc75345c4d3cf497de5fed2249d85c9fa0518246026a8a8c4f1"
+    },
+    {
+      "path": "sdk/ontology/actions/extendAssignmentTenure.ts",
+      "sha256": "263db6b5b780852f1f58451a7d04d4fca38053e9106736033951a37f04b83d28"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeDispatchPlacement.ts",
+      "sha256": "7ce3b384adda6e40b82bf0d0c3335661a816ba9ed2ad0ddace049d689af1cde2"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseDisputeRequest.ts",
+      "sha256": "b9284f83661ca388a1cfe18da00e4bfe510d7418a0858b4aa5d720af76e86633"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "ee5571c79c5e063405679000aacbd2f91308dbccab213bcd0d0b9572904bd865"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b5e3bdc59092093a27bc161810f1379aa45fdd4c0e1f54bb3203e2b5427662b6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3b159ce869f6d2653cf34b5c563c61bb7e4ce6cf2d614b03608f7db00dfcb573"
+    },
+    {
+      "path": "sdk/ontology/objects/Assignment.ts",
+      "sha256": "51860d476b1fcf77c3ebdd23b48653d06f99517194d968916cf53e92dc2b3a73"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "40a61481f3249e0ca895ca802d71d9f8457b24c8768b0d3a84def2f93763ce07"
+    },
+    {
+      "path": "sdk/ontology/objects/ClientCompany.ts",
+      "sha256": "741e5929f89c3544d7fdb542afaba98fc228d88571589466649fe85b922b3cef"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchWorker.ts",
+      "sha256": "d650d75bba4c8acd635d44e96d795961b39501d65c13b18268870062444d731a"
+    },
+    {
+      "path": "sdk/ontology/objects/StaffingAgency.ts",
+      "sha256": "eabadca4755b8c963c9d3660bdae07291b5a30249075d5c14b4e9f990cec44c7"
+    },
+    {
+      "path": "sdk/ontology/objects/TimesheetRecord.ts",
+      "sha256": "928fe07b718c93f1cdf26e4baa802b1d3e1d582f6702728c7dd048cc8decad5d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
