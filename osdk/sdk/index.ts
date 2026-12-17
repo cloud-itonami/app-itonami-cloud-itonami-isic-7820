@@ -1,22 +1,16 @@
-export {
-  approveTimesheetPayroll,
-  extendAssignmentTenure,
-  proposeDispatchPlacement,
-  raiseDisputeRequest,
-  sealAuditLedgerEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  Assignment,
-  AuditLedgerEntry,
-  ClientCompany,
-  DispatchWorker,
-  StaffingAgency,
-  TimesheetRecord,
+  RepositoryAnchor,
+  Isic7820ConceptNode,
+  Isic7820CrosswalkEdge,
+  Isic7820Receipt,
+  Isic7820SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

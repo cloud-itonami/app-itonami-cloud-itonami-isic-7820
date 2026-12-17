@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-7820" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-782-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.temporarystaffingdispatch" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic7820" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic7820" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Temporary Employment Agency Dispatch Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Statutory-compliant dispatch staffing ontology for ISIC Rev.4 7820 temporary employment agencies, governing worker placement, tenure caps, wage-floor compliance, and audit-ledger accountability." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/temporary-staffing-dispatch-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-7820 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-7820: cloud-itonami-isic-7820" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic7820ToRepositoryAnchor",
+    "fromObject": "Isic7820SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic7820ToCanonicalParent",
+    "fromObject": "Isic7820SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-7820-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "StaffingAgency": "entityId",
-  "DispatchWorker": "entityId",
-  "ClientCompany": "entityId",
-  "Assignment": "entityId",
-  "TimesheetRecord": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isic7820SchemeEntry": "schemeEntryId",
+  "Isic7820ConceptNode": "conceptNodeId",
+  "Isic7820CrosswalkEdge": "crosswalkEdgeId",
+  "Isic7820Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "propose-dispatch-placement": {
-    "objectType": "Assignment",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic7820SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "extend-assignment-tenure": {
-    "objectType": "Assignment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic7820ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-timesheet-payroll": {
-    "objectType": "TimesheetRecord",
-    "primaryKey": "entityId"
-  },
-  "raise-dispute-request": {
-    "objectType": "Assignment",
-    "primaryKey": "entityId"
-  },
-  "seal-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic7820CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
