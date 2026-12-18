@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Assignment } from './Assignment.js';
+import type { Isic7820ConceptNode } from './Isic7820ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TimesheetRecord {
+export namespace Isic7820CrosswalkEdge {
   export type PropertyKeys =
-    | 'approvedBy'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grossPayAmount'
-    | 'hoursWorked'
-    | 'payPeriodEnd'
-    | 'payPeriodStart'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly timesheetRecords: Assignment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7820ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedBy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedBy: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace TimesheetRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace TimesheetRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GrossPayAmount'
+     *   display name: 'MappingRelation'
      */
-    readonly grossPayAmount: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HoursWorked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hoursWorked: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayPeriodEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly payPeriodEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayPeriodStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly payPeriodStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace TimesheetRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TimesheetRecord, TimesheetRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7820CrosswalkEdge, Isic7820CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TimesheetRecord.Props = keyof TimesheetRecord.Props,
-  > = $Osdk.Instance<TimesheetRecord, OPTIONS, K>;
+    K extends keyof Isic7820CrosswalkEdge.Props = keyof Isic7820CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7820CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TimesheetRecord.Props = keyof TimesheetRecord.Props,
+    K extends keyof Isic7820CrosswalkEdge.Props = keyof Isic7820CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TimesheetRecord extends $ObjectTypeDefinition {
+export interface Isic7820CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TimesheetRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7820CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TimesheetRecord.ObjectSet;
-    props: TimesheetRecord.Props;
-    linksType: TimesheetRecord.Links;
-    strictProps: TimesheetRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TimesheetRecord';
-    description: 'An approved payroll timesheet entry recording hours worked by a dispatch worker on a specific assignment.';
-    displayName: 'Timesheet Record';
+    objectSet: Isic7820CrosswalkEdge.ObjectSet;
+    props: Isic7820CrosswalkEdge.Props;
+    linksType: Isic7820CrosswalkEdge.Links;
+    strictProps: Isic7820CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7820CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7820 concepts to external registries.';
+    displayName: 'ISIC-7820 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface TimesheetRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      timesheetRecords: $ObjectMetadata.Link<Assignment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic7820ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedBy'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface TimesheetRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface TimesheetRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrossPayAmount'
+       *   display name: 'MappingRelation'
        */
-      grossPayAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HoursWorked'
+       *   display name: 'OntologyVerificationState'
        */
-      hoursWorked: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayPeriodEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      payPeriodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayPeriodStart'
+       *   display name: 'TargetConceptCode'
        */
-      payPeriodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface TimesheetRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TimesheetRecord';
+    rid: 'ri.Isic7820CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TimesheetRecord = {
+export const Isic7820CrosswalkEdge = {
   type: 'object',
-  apiName: 'TimesheetRecord',
+  apiName: 'Isic7820CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TimesheetRecord',
+    rid: 'ri.Isic7820CrosswalkEdge',
   },
-} satisfies TimesheetRecord & { internalDoNotUseMetadata: { rid: string } } as TimesheetRecord;
+} satisfies Isic7820CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7820CrosswalkEdge;
